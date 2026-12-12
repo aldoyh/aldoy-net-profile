@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasan AlDoy · Live broadcast systems and software</title>
+<meta name="claude:search" content="A bilingual Arabic and English personal portfolio for a Bahraini broadcast engineer and creative coder. It opens with a TV colour-bars preloader that fills with colour as it loads, a fader-and-sparks intro, a huge calligraphic name over an illustrated avatar, then link channels, a pinned statement, a sideways career timeline and a broadcast-style rundown of projects. Warm amber on dark brown with ember sparks.">
+<meta name="description" content="Hasan AlDoy, Senior Broadcast IT Engineer at Radio Bahrain and founder of Doy.Tech. Broadcast graphics, interactive TV, live systems and cloud products, from Bahrain since 1996.">
+<link rel="canonical" href="https://aldoy.net/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://aldoy.net/">
+<link rel="alternate" hreflang="en" href="https://aldoy.net/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aldoy.net/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hasan AlDoy · Live broadcast systems and software">
+<meta property="og:description" content="Hasan AlDoy, Senior Broadcast IT Engineer at Radio Bahrain and founder of Doy.Tech. Broadcast graphics, interactive TV, live systems and cloud products, from Bahrain since 1996.">
+<meta property="og:url" content="https://aldoy.net/?lang=en">
+<meta property="og:image" content="https://aldoy.net/assets/img/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aldoyh">
+<meta name="theme-color" content="#1c1410">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231c1410'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5a03a'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var d = document.documentElement;
+    try { var s = localStorage.getItem('aldoy-theme'); if (s === 'light' || s === 'dark') d.dataset.theme = s; } catch (e) {}
+    // The intro plays once per visit, and never with reduced motion.
+    var seen = false; try { seen = sessionStorage.getItem('aldoy-intro') === '1'; } catch (e) {}
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add('loading');
+    if (!still) d.classList.add('motion', 'motion-wait');
+    if (!seen && !still) d.classList.add('intro');
+  })();
+</script>
+<noscript><style>#bars{display:none}.loading body{overflow:auto}</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hasan AlDoy","alternateName":"حسن الدوي","url":"https://aldoy.net/","jobTitle":"Senior Broadcast IT Engineer","worksFor":{"@type":"Organization","name":"Radio Bahrain"},"address":{"@type":"PostalAddress","addressLocality":"Muharraq","addressCountry":"BH"},"sameAs":["https://x.com/aldoyh","https://github.com/aldoyh","https://www.linkedin.com/in/aldoyh","https://instagram.com/aldoyh","https://doy.tech"]}</script>
+<style>
+/* Hallmark · custom (tuned, from aldoyh.grok.me): ember amber on dark brown · Aref Ruqaa + Outfit + Tajawal · GSAP ScrollTrigger
+ * pre-emit critique: P5 H5 E4 S5 R4 V5 */
+:root{
+  --brown:#1c1410; --brown-2:#251b15; --brown-3:#3a2b21; --sand:#f4ece1; --dune:#bfae9c;
+  --amber:#f5a03a; --amber-hot:#ffc06b; --cream:#fdf1e2; --cream-2:#fffaf3; --umber:#2a1a10; --clay:#6b5444; --rust:#9a4f06; --amber-deep:#c96a0a;
+  --bg:var(--brown); --bg-2:var(--brown-2); --line:var(--brown-3); --ink:var(--sand); --mute:var(--dune);
+  --accent:var(--amber); --display:var(--amber); --field:var(--amber); --field-ink:var(--brown); --glow:rgb(245 160 58 / .28);
+  --f-call:'Aref Ruqaa','Amiri',serif;
+  --f-ar:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --f-lat:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:var(--cream); --bg-2:var(--cream-2); --line:#efcf9e; --ink:var(--umber); --mute:var(--clay);
+  --accent:var(--rust); --display:var(--amber-deep); --glow:rgb(245 160 58 / .35); color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+html{scroll-padding-top:84px;scrollbar-gutter:stable}
+.motion-wait .orb,.motion-wait #hero-name .w,.motion-wait .id > *,.motion-wait .ch li,.motion-wait #contact-h{visibility:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--f-ar);-webkit-font-smoothing:antialiased}
+[lang=en] body{font-family:var(--f-lat)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-style:normal;margin:0;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;background:var(--field);color:var(--field-ink);padding:12px 16px;z-index:90;text-decoration:none;border-radius:10px}
+.skip:focus{top:12px}
+.lat{font-family:var(--f-lat)}
+.call{font-family:var(--f-call);font-weight:700}
+
+/* Intro: the fader slides, sparks fly, the line opens like a picture coming up */
+/* Preloader: SMPTE colour bars, grey until each part of the page has loaded */
+#bars{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:67fr 8fr 25fr;background:#131313;transition:opacity .5s linear}
+#bars.out{opacity:0;pointer-events:none}
+.loading body{overflow:hidden}
+#bars .row7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#bars .bot{display:grid;grid-template-columns:1.25fr 1.25fr 1.25fr 1.5fr .333fr .333fr .334fr 1fr}
+#bars i{display:block;background:var(--c);filter:grayscale(1) brightness(.85);transition:filter .45s linear}
+#bars i.on{filter:none}
+#bars .ident{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none}
+#bars .box{display:grid;justify-items:center;gap:6px;padding:18px 30px 16px;background:#131313;color:#f4ece1;border:2px solid #f4ece1;border-radius:6px;min-width:220px}
+#bars .box .call{font-size:clamp(34px,5vw,54px);line-height:1.15;color:var(--amber)}
+#bars .box b{font:700 15px var(--f-lat);letter-spacing:.06em;font-variant-numeric:tabular-nums;direction:ltr}
+#intro{display:none}
+.intro #intro{display:grid;position:fixed;inset:0;z-index:80;place-items:center;background:var(--bg)}
+#intro .rail{position:relative;width:min(80vw,760px);height:3px;background:linear-gradient(90deg,transparent,var(--amber) 15%,var(--amber-hot) 50%,var(--amber) 85%,transparent);box-shadow:0 0 24px var(--amber),0 0 60px var(--glow);transform-origin:center}
+#intro .knob{position:absolute;top:50%;inset-inline-start:0;width:34px;height:18px;margin-top:-9px;border-radius:9px;background:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 22px var(--amber)}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#intro button{position:absolute;bottom:28px;inset-inline-end:28px;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:15px;font-weight:500;font-family:inherit;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.intro body{overflow:hidden}
+
+/* Header */
+/* The header sits on its own layer with a plain fill: no live blur over the moving sparks, so it never re-renders or shakes */
+header{position:fixed;inset-inline:0;top:0;z-index:50;transform:translateZ(0);contain:layout paint;background:transparent;border-bottom:1px solid transparent;transition:background-color .3s linear,border-color .3s linear}
+header.scrolled{background:var(--bg);border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:76px}
+.place{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:500;margin-inline-end:auto;text-decoration:none}
+.place::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--glow);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
+nav ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+nav a{display:inline-flex;align-items:center;height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+@media (max-width:900px){nav{display:none}}
+.tbtn{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:700 15px var(--f-lat);text-decoration:none;cursor:pointer}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn svg{width:19px;height:19px}
+.i-sun{display:none}:root[data-theme=light] .i-sun{display:block}:root[data-theme=light] .i-moon{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:calc(var(--vh,1vh) * 100);padding:120px 0 64px;display:grid;align-items:center;isolation:isolate;overflow:clip}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:90%;background:radial-gradient(closest-side,var(--glow),transparent);z-index:-2}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;contain:strict}
+.name{position:relative;text-align:center}
+.name h1{font-family:var(--f-call);font-weight:700;color:var(--display);font-size:clamp(96px,21vw,330px);line-height:.95;letter-spacing:0;text-shadow:0 10px 60px var(--glow)}
+.name h1 .w{display:inline-block}
+.orb{position:relative;width:clamp(150px,17vw,230px);aspect-ratio:1;margin:0 auto clamp(-40px,-3vw,-20px);z-index:2}
+.orb img{position:absolute;inset:12%;width:76%;height:76%;object-fit:cover;border-radius:50%;border:4px solid var(--amber);box-shadow:0 0 0 10px var(--glow),0 24px 60px -20px #000}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orb text{font:600 12.5px var(--f-lat);fill:var(--mute);letter-spacing:.14em}
+[lang=ar] .orb text{font:700 14px var(--f-ar);letter-spacing:0}
+.id{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,80px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+@media (max-width:860px){.id{grid-template-columns:minmax(0,1fr);text-align:center}.id .socials{justify-content:center}}
+.who b{display:block;font:700 clamp(26px,3vw,40px)/1.1 var(--f-lat);letter-spacing:-.01em}
+.who .h{display:inline-block;color:var(--accent);font:600 17px var(--f-lat);margin-top:6px;direction:ltr}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:500;background:color-mix(in srgb,var(--bg-2) 70%,transparent)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.bio{color:var(--mute);font-size:clamp(17px,1.5vw,20px);margin:0;max-width:52ch}
+.socials{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.socials a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg-2) 70%,transparent);color:var(--ink);transition:transform .25s var(--ease),border-color .25s,color .25s}
+.socials a:hover{transform:translateY(-3px);border-color:var(--amber);color:var(--accent)}
+.socials svg{width:20px;height:20px}
+
+/* Channels: the link-in-bio list, grown up */
+.channels{padding:clamp(56px,8vw,110px) 0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(24px,4vw,44px)}
+.sec-h h2{font-family:var(--f-call);font-weight:700;color:var(--display);font-size:clamp(48px,7vw,104px);line-height:1}
+[lang=en] .sec-h h2{font-family:var(--f-lat);font-weight:800;color:var(--ink);letter-spacing:-.03em;font-size:clamp(44px,6.4vw,96px)}
+.sec-h p{color:var(--mute);margin:0;max-width:44ch}
+.ch{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ch a{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px 8px;border-bottom:1px solid var(--line);text-decoration:none;overflow:hidden;isolation:isolate}
+.ch a::before{content:"";position:absolute;inset:0;background:var(--field);transform:scaleX(0);transform-origin:var(--from,left);transition:transform .5s var(--ease);z-index:-1}
+[dir=rtl] .ch a::before{--from:right}
+.ch a:hover::before,.ch a:focus-visible::before{transform:scaleX(1)}
+.ch a:hover,.ch a:focus-visible{color:var(--field-ink)}
+.ch .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--glow);color:var(--accent)}
+.ch a:hover .ic,.ch a:focus-visible .ic{background:var(--field-ink);color:var(--amber)}
+.ch .ic svg{width:24px;height:24px}
+.ch b{display:block;font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.15}
+.ch span.d{display:block;color:var(--mute);font-size:16px}
+.ch a:hover span.d,.ch a:focus-visible span.d{color:var(--field-ink)}
+.ch .go svg{width:26px;height:26px;transition:transform .4s var(--ease)}
+[dir=rtl] .ch .go svg{transform:scaleX(-1)}
+.ch a:hover .go svg{transform:translate(4px,-4px)}
+[dir=rtl] .ch a:hover .go svg{transform:scaleX(-1) translate(4px,-4px)}
+
+/* Statement on an amber field */
+.field{background:var(--field);color:var(--field-ink)}
+.statement{min-height:calc(var(--vh,1vh) * 100);display:grid;align-content:center;padding:96px 0}
+.statement p{margin:0}
+.statement .big{font-family:var(--f-call);font-weight:700;font-size:clamp(44px,7.6vw,124px);line-height:1.15;max-width:15ch}
+[lang=en] .statement .big{font-family:var(--f-lat);font-weight:800;letter-spacing:-.03em;line-height:1;max-width:17ch}
+.motion .statement .w{opacity:.22}
+.statement .q{margin-top:36px;font-size:clamp(18px,1.8vw,24px);font-weight:600;max-width:40ch}
+
+/* Timeline */
+.tl{padding:clamp(72px,9vw,120px) 0 0}
+.tl-pin{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:clamp(56px,7vw,96px)}
+@media (min-width:760px){.has-gsap .tl-pin{overflow:hidden;scroll-snap-type:none}}
+.tl-track{display:flex;width:max-content;list-style:none;margin:0;padding:0 clamp(16px,4vw,48px)}
+.beat{scroll-snap-align:start;width:min(84vw,540px);flex:none;padding:0 clamp(20px,3vw,44px);border-inline-start:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.beat:first-child{border-inline-start:0;padding-inline-start:0}
+.beat .yr{font:800 clamp(96px,13vw,200px)/.85 var(--f-lat);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:lining-nums}
+.beat .yr.ar{font-family:var(--f-call);font-weight:700;letter-spacing:0;color:var(--display)}
+.beat:last-child .yr{color:var(--display)}
+.beat h3{font-size:clamp(24px,2.4vw,32px);font-weight:700;line-height:1.2}
+.beat p{color:var(--mute);margin:0;max-width:34ch}
+.beat figure{margin:8px 0 0;max-width:340px}
+.beat figure img{border-radius:14px}
+.beat .av{width:160px;aspect-ratio:1;border-radius:50%;border:3px solid var(--amber);object-fit:cover}
+.beat figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+
+/* Rundown */
+.rundown{padding:clamp(72px,9vw,120px) 0;border-top:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;border-radius:999px;white-space:nowrap}
+.filters button:hover{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rd-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media (max-width:960px){.rd-grid{grid-template-columns:minmax(0,1fr)}.monitor{display:none}}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.row[hidden]{display:none}
+.row .slot{font:600 20px var(--f-lat);color:var(--mute);direction:ltr;text-align:start}
+.row h3{font-size:clamp(26px,3.2vw,44px);font-weight:800;line-height:1.1}
+[lang=en] .row h3{letter-spacing:-.02em}
+.row h3 a{text-decoration:none}
+.row h3 a::after{content:"";position:absolute;inset:0}
+.row .tag{grid-column:2;color:var(--accent);font-weight:700;font-size:15px}
+.row .blurb{grid-column:2;color:var(--mute);margin:0;max-width:56ch;font-size:16px}
+.row .air{grid-row:1;grid-column:3;align-self:center;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.row.live .air{background:var(--field);border-color:var(--field);color:var(--field-ink)}
+.row h3,.row .slot{transition:color .3s var(--ease)}
+.row.live .slot,.row.live h3{color:var(--display)}
+.row .thumb{grid-column:1/-1;display:none;margin-top:12px}
+.row .thumb img{border-radius:14px}
+@media (max-width:960px){.row .thumb{display:block}}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .slot{grid-column:1}.row h3,.row .tag,.row .blurb{grid-column:1/-1}.row .air{grid-column:2;grid-row:1}}
+.thumb img,.monitor img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.monitor{position:sticky;top:100px}
+.monitor .screen{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--bg-2);box-shadow:0 30px 80px -40px var(--amber)}
+.monitor .screen > *{position:absolute;inset:0;opacity:0;transition:opacity .35s linear;will-change:opacity}
+.monitor .screen > .show{opacity:1}
+.monitor .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}
+.monitor .cap b{color:var(--ink)}
+.wave{display:grid;place-items:center;background:var(--field);color:var(--field-ink);aspect-ratio:4/3;border-radius:14px}
+.wave svg{width:62%}
+
+/* Practice */
+.practice{padding:clamp(72px,9vw,120px) 0;background:var(--bg-2)}
+.pr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media (max-width:860px){.pr-grid{grid-template-columns:minmax(0,1fr)}}
+.pr-grid .sec-h{position:sticky;top:110px;display:block}
+.pr-grid .sec-h p{margin-top:16px}
+.desk{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.desk:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.desk h3{font-size:clamp(34px,4.2vw,58px);font-weight:800;line-height:1}
+[lang=ar] .desk h3{font-family:var(--f-call);font-weight:700;color:var(--display)}
+[lang=en] .desk h3{letter-spacing:-.03em}
+.desk p{color:var(--accent);font-weight:700;margin:12px 0 18px}
+.desk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.desk li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;background:var(--bg)}
+
+/* Contact */
+.contact{padding:clamp(80px,11vw,150px) 0}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+@media (max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+.contact h2{grid-column:1/-1;font-family:var(--f-call);font-weight:700;font-size:clamp(28px,7vw,120px);line-height:1.3;white-space:nowrap;overflow-wrap:normal}
+[lang=en] .contact h2{font-family:var(--f-lat);font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(26px,6vw,104px)}
+.contact p{font-size:clamp(18px,1.6vw,21px);max-width:44ch;margin:24px 0 0;font-weight:500}
+.links{list-style:none;margin:0;padding:0;border-top:2px solid var(--field-ink)}
+.links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:18px 6px;border-bottom:2px solid var(--field-ink);text-decoration:none;transition:background-color .25s var(--ease)}
+.links a:hover,.links a:focus-visible{background:color-mix(in srgb,var(--field-ink) 10%,transparent)}
+.links b{font-size:clamp(20px,1.9vw,25px);font-weight:700;line-height:1.25}
+.links small{grid-column:1;font:600 16px var(--f-lat);direction:ltr;text-align:start;overflow-wrap:anywhere}
+.links .go{grid-row:1 / span 2;grid-column:2;display:block;width:26px;height:26px}
+.links .go svg{display:block;width:100%;height:100%}
+[dir=rtl] .links small{text-align:right}
+[dir=rtl] .links .go{transform:scaleX(-1)}
+
+/* Footer */
+footer{padding:44px 0 52px;color:var(--mute);font-size:15px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:center}
+.foot .call{color:var(--display);font-size:34px;line-height:1}
+.foot ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+.foot ul a{display:inline-flex;align-items:center;height:44px;text-decoration:none;white-space:nowrap}
+.foot ul a:hover{color:var(--ink)}
+.sig{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sig strong{color:var(--ink)}
+.sig a{color:var(--ink);text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="no-gsap">
+<div id="bars" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" dir="ltr">
+  <div class="row7"><i data-s="0" style="--c:#c0c0c0"></i><i data-s="1" style="--c:#c0c000"></i><i data-s="2" style="--c:#00c0c0"></i><i data-s="3" style="--c:#00c000"></i><i data-s="4" style="--c:#c000c0"></i><i data-s="5" style="--c:#c00000"></i><i data-s="6" style="--c:#0000c0"></i></div>
+  <div class="row7"><i data-s="0" style="--c:#0000c0"></i><i data-s="1" style="--c:#131313"></i><i data-s="2" style="--c:#c000c0"></i><i data-s="3" style="--c:#131313"></i><i data-s="4" style="--c:#00c0c0"></i><i data-s="5" style="--c:#131313"></i><i data-s="6" style="--c:#c0c0c0"></i></div>
+  <div class="bot"><i data-s="7" style="--c:#00214c"></i><i data-s="7" style="--c:#ffffff"></i><i data-s="7" style="--c:#32006a"></i><i data-s="7" style="--c:#131313"></i><i data-s="7" style="--c:#090909"></i><i data-s="7" style="--c:#131313"></i><i data-s="7" style="--c:#1d1d1d"></i><i data-s="7" style="--c:#131313"></i></div>
+  <div class="ident"><div class="box"><span class="call" lang="ar">حسن الدوي</span><b id="pct">0%</b></div></div>
+</div>
+<div id="intro" aria-hidden="true">
+  <canvas id="sparks"></canvas>
+  <div class="rail"><span class="knob"></span></div>
+  <button type="button" id="skipIntro" tabindex="-1">Skip intro</button>
+</div>
+<a class="skip" href="#work">Skip to work</a>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="place" href="#top">Muharraq, Bahrain</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#channels">Channels</a></li>
+        <li><a href="#story">Running order</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="tbtn" href="index.html" lang="ar" hreflang="ar" data-lang="ar" aria-label="العربية">ع</a>
+    <button class="tbtn" type="button" id="theme" aria-label="Switch between light and dark mode" aria-pressed="true">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-name">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="name">
+        <div class="orb">
+          <svg viewBox="-60 -60 120 120" aria-hidden="true"><defs><path id="ring" d="M0,-54 a54,54 0 1,1 0,108 a54,54 0 1,1 0,-108"/></defs><g id="ringg"><text><textPath href="#ring">On air since 2001 • Muharraq • Bahrain • </textPath></text></g></svg>
+          <img src="assets/img/avatar.jpg" width="400" height="400" alt="Portrait of Hasan AlDoy" fetchpriority="high">
+        </div>
+        <h1 id="hero-name" lang="ar" dir="rtl"><span class="w">حسن</span> <span class="w">الدوي</span> </h1>
+      </div>
+      <div class="id">
+        <div class="who">
+          <b class="lat" lang="en" dir="ltr">Hasan AlDoy</b>
+          <span class="h">@aldoyh</span><br>
+          <span class="chip">Broadcast engineer and creative coder</span>
+        </div>
+        <div>
+          <p class="bio">Senior Broadcast IT Engineer at Radio Bahrain and founder of Doy.Tech. Twenty-five years in control rooms: broadcast graphics, interactive TV, live streaming, and cloud platforms that hold up against the live clock.</p>
+          <nav class="socials" aria-label="Social profiles">
+            <a href="https://github.com/aldoyh" rel="noopener" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.6 5.5 2.9 5.5 2.9a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.8 5.6 5.5 6a3 3 0 0 0-.8 2.2V21"/></svg></a><a href="https://www.linkedin.com/in/aldoyh" rel="noopener" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M11 21V9h4v2a4 4 0 0 1 6 3.5V21h-4v-6a2 2 0 0 0-4 0v6z"/></svg></a><a href="https://x.com/aldoyh" rel="noopener" target="_blank" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a><a href="https://instagram.com/aldoyh" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="https://www.youtube.com/channel/UCylIWXb8bRI0KcDeJG6H8rw" rel="noopener" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="channels" id="channels" aria-labelledby="ch-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="ch-h">Channels</h2></div>
+      <ul class="ch">
+                  <li><a href="https://doy.tech" rel="noopener" target="_blank">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <span><b>Doy.Tech</b><span class="d">Studio, services, and the portfolio</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+                  <li><a href="https://live.bh" rel="noopener" target="_blank">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span>
+            <span><b>Bahrain TV</b><span class="d">Watch the live broadcast</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+                  <li><a href="https://github.com/aldoyh" rel="noopener" target="_blank">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.6 5.5 2.9 5.5 2.9a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.8 5.6 5.5 6a3 3 0 0 0-.8 2.2V21"/></svg></span>
+            <span><b>GitHub</b><span class="d">Code, tools, and open work</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+                  <li><a href="https://www.linkedin.com/in/aldoyh" rel="noopener" target="_blank">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M11 21V9h4v2a4 4 0 0 1 6 3.5V21h-4v-6a2 2 0 0 0-4 0v6z"/></svg></span>
+            <span><b>LinkedIn</b><span class="d">Broadcast engineering and career</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+                  <li><a href="https://www.youtube.com/channel/UCylIWXb8bRI0KcDeJG6H8rw" rel="noopener" target="_blank">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span>
+            <span><b>Radio Bahrain</b><span class="d">The on-air channel on YouTube</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+                  <li><a href="https://alsarya.tv" rel="noopener" target="_blank">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg></span>
+            <span><b>AlSarya</b><span class="d">Interactive live television</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+                  <li><a href="mailto:hellos@doy.tech">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span><b>Say hello</b><span class="d" dir="ltr">hellos@doy.tech</span></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a></li>
+              </ul>
+    </div>
+  </section>
+
+  <section class="field statement" id="statement" aria-label="Code is poetry, and every commit tells a story.">
+    <div class="wrap">
+      <p class="big"><span class="w">From</span> <span class="w">the</span> <span class="w">master</span> <span class="w">control</span> <span class="w">room</span> <span class="w">to</span> <span class="w">beyond</span> <span class="w">the</span> <span class="w">Rocky</span> <span class="w">Mountains.</span></p>
+      <p class="q">Code is poetry, and every commit tells a story.</p>
+    </div>
+  </section>
+
+  <section class="tl" id="story" aria-labelledby="tl-h">
+    <div class="wrap sec-h"><h2 id="tl-h">Running order</h2><p>Twenty-five years between the control room and the commit log.</p></div>
+    <div class="tl-pin" id="tlpin" tabindex="0" aria-label="Running order">
+      <ol class="tl-track" id="tltrack">
+                  <li class="beat">
+            <span class="yr">1996</span>
+            <h3>Online for the first time</h3>
+            <p>Started on the early web, and on a Mac, that same year.</p>
+                      </li>
+                  <li class="beat">
+            <span class="yr">2001</span>
+            <h3>Bahrain TV</h3>
+            <p>Senior broadcast engineer: national playout, HD transmission and control-room systems.</p>
+                      </li>
+                  <li class="beat">
+            <span class="yr">2002</span>
+            <h3>Match graphics</h3>
+            <p>Built the on-air graphics myself for football in Bahrain and the region, then for royal endurance racing.</p>
+                      </li>
+                  <li class="beat">
+            <span class="yr">2012</span>
+            <h3>Startup Weekend Bahrain</h3>
+            <p>First place with uTrack TV: live multi-camera video for motorsport.</p>
+                      </li>
+                  <li class="beat">
+            <span class="yr">2015</span>
+            <h3>500 Startups</h3>
+            <p>A seed round, then Demo Day at the Computer History Museum in Mountain View.</p>
+                          <figure><img src="assets/img/stage-500.jpg" width="480" height="270" loading="lazy" alt="Hasan AlDoy presenting uTrack TV at 500 Startups Demo Day, Computer History Museum, Mountain View."><figcaption>500 Startups Demo Day, Computer History Museum, Mountain View.</figcaption></figure>
+                      </li>
+                  <li class="beat">
+            <span class="yr">2021</span>
+            <h3>Doy.Tech</h3>
+            <p>Founded the studio to bring control-room discipline to cloud products.</p>
+                      </li>
+                  <li class="beat">
+            <span class="yr ar">Now</span>
+            <h3>Radio Bahrain</h3>
+            <p>Senior Broadcast IT Engineer, running the station&#039;s YouTube channel and its live shows.</p>
+                          <figure><img class="av" src="assets/img/avatar.jpg" width="400" height="400" loading="lazy" alt="Portrait of Hasan AlDoy"></figure>
+                      </li>
+              </ol>
+    </div>
+  </section>
+
+  <section class="rundown" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><h2 id="work-h">Work that went on air</h2><p style="margin-top:14px">Broadcast platforms, studio products and open-source tools, all built to run in front of a real audience.</p></div>
+        <div class="filters" role="group" aria-label="Filter the work">
+                      <button type="button" data-f="all" aria-pressed="true">All</button>
+                      <button type="button" data-f="broadcast" aria-pressed="false">Broadcast</button>
+                      <button type="button" data-f="product" aria-pressed="false">Product</button>
+                      <button type="button" data-f="open" aria-pressed="false">Open source</button>
+                      <button type="button" data-f="platform" aria-pressed="false">Platform</button>
+                  </div>
+      </div>
+      <div class="rd-grid">
+        <ol class="rows" id="rows">
+                      <li class="row live" data-cat="broadcast" data-n="0">
+              <span class="slot">Now</span>
+              <h3><a href="https://www.youtube.com/channel/UCylIWXb8bRI0KcDeJG6H8rw" rel="noopener" target="_blank">Radio Bahrain on YouTube</a></h3>
+              <span class="air" aria-hidden="true">Broadcast</span>
+              <span class="tag">Channel and live shows</span>
+              <p class="blurb">I run Radio Bahrain&#039;s YouTube channel and its live shows: the streams, the recorded episodes, and the systems behind them.</p>
+              <div class="thumb"><div class="wave" aria-hidden="true"><svg viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M14 30h4M26 18v24M38 8v44M50 22v16M62 12v36M74 26v8M86 4v52M98 16v28M110 24v12M122 10v40M134 20v20M146 6v48M158 22v16M170 14v32M182 26v8"/></svg></div></div>
+            </li>
+                      <li class="row" data-cat="product" data-n="1">
+              <span class="slot">2021—</span>
+              <h3><a href="https://doy.tech" rel="noopener" target="_blank">Doy.Tech</a></h3>
+              <span class="air" aria-hidden="true">Product</span>
+              <span class="tag">Founder</span>
+              <p class="blurb">A studio for cloud automation and custom platforms: set it up once and it keeps working after you leave the room.</p>
+              <div class="thumb"><img src="assets/img/projects/doy-tech.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="broadcast" data-n="2">
+              <span class="slot">2019—25</span>
+              <h3><a href="https://alsarya.tv" rel="noopener" target="_blank">AlSarya</a></h3>
+              <span class="air" aria-hidden="true">Broadcast</span>
+              <span class="tag">Interactive platform</span>
+              <p class="blurb">Live TV games, scoring and on-air data for a national audience, built to hold up against the live countdown.</p>
+              <div class="thumb"><img src="assets/img/projects/alsarya.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="product" data-n="3">
+              <span class="slot">2012—15</span>
+              <h3><a href="https://youtu.be/WfNAD7AbAvw" rel="noopener" target="_blank">uTrack TV</a></h3>
+              <span class="air" aria-hidden="true">Product</span>
+              <span class="tag">Founder, backed by 500 Startups</span>
+              <p class="blurb">Live multi-camera video for motorsport events. First place at Startup Weekend Bahrain 2012, then a seed round with 500 Startups.</p>
+              <div class="thumb"><img src="assets/img/projects/utrack-tv.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="broadcast" data-n="4">
+              <span class="slot">2001—23</span>
+              <h3><a href="https://live.bh" rel="noopener" target="_blank">Bahrain TV</a></h3>
+              <span class="air" aria-hidden="true">Broadcast</span>
+              <span class="tag">Senior broadcast engineer</span>
+              <p class="blurb">National playout, HD transmission and control-room systems, from the first HD years to IP master control.</p>
+              <div class="thumb"><img src="assets/img/projects/bahrain-tv.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="broadcast" data-n="5">
+              <span class="slot">2002—11</span>
+              <h3>Match graphics</h3>
+              <span class="air" aria-hidden="true">Broadcast</span>
+              <span class="tag">ActionScript 3 overlays</span>
+              <p class="blurb">Full broadcast graphics for football in Bahrain and the region: clocks, player names and a statistics database, run remotely.</p>
+              <div class="thumb"><img src="assets/img/projects/football-graphics.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="broadcast" data-n="6">
+              <span class="slot">2010—17</span>
+              <h3>Royal endurance</h3>
+              <span class="air" aria-hidden="true">Broadcast</span>
+              <span class="tag">Real-time data graphics</span>
+              <p class="blurb">Timing and results from royal endurance and equestrian races reaching the vision mixer in time to land on the live picture.</p>
+              <div class="thumb"><img src="assets/img/projects/endurance.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="broadcast" data-n="7">
+              <span class="slot">2020—</span>
+              <h3><a href="https://www.youtube.com/channel/UCzXURHgFJuC0QpuFYOHRHeg" rel="noopener" target="_blank">VG55</a></h3>
+              <span class="air" aria-hidden="true">Broadcast</span>
+              <span class="tag">Virtual director</span>
+              <p class="blurb">A gaming and virtual broadcast channel: live direction, virtual sets and a show that stays on the air.</p>
+              <div class="thumb"><img src="assets/img/projects/vg55.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="platform" data-n="8">
+              <span class="slot">Ongoing</span>
+              <h3><a href="https://github.com/aldoyh/OpenResearch" rel="noopener" target="_blank">OpenResearch</a></h3>
+              <span class="air" aria-hidden="true">Platform</span>
+              <span class="tag">AI research desk</span>
+              <p class="blurb">An AI research desk that reads the open web and returns a summary, deployed in one click.</p>
+              <div class="thumb"><img src="assets/img/projects/openresearch.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="open" data-n="9">
+              <span class="slot">Ongoing</span>
+              <h3><a href="https://github.com/aldoyh/arabicquotes" rel="noopener" target="_blank">Arabic Quotes</a></h3>
+              <span class="air" aria-hidden="true">Open source</span>
+              <span class="tag">A daily ritual</span>
+              <p class="blurb">A daily line from Arabic Wikiquote: quiet software for a long literary heritage.</p>
+              <div class="thumb"><img src="assets/img/projects/arabic-quotes.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="product" data-n="10">
+              <span class="slot">Ongoing</span>
+              <h3><a href="https://github.com/aldoyh/getprayers" rel="noopener" target="_blank">GetPrayers</a></h3>
+              <span class="air" aria-hidden="true">Product</span>
+              <span class="tag">Svelte app</span>
+              <p class="blurb">Prayer times, simple and direct, with nothing between you and the clock.</p>
+              <div class="thumb"><img src="assets/img/projects/getprayers.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                      <li class="row" data-cat="open" data-n="11">
+              <span class="slot">Ongoing</span>
+              <h3><a href="https://github.com/aldoyh/Bonjourr" rel="noopener" target="_blank">Bonjourr</a></h3>
+              <span class="air" aria-hidden="true">Open source</span>
+              <span class="tag">Start page</span>
+              <p class="blurb">A calm start page, light, private and fast enough to open every morning.</p>
+              <div class="thumb"><img src="assets/img/projects/bonjourr.jpg" width="800" height="600" loading="lazy" alt=""></div>
+            </li>
+                  </ol>
+        <aside class="monitor" aria-hidden="true">
+          <div class="screen" id="screen">
+                          <div class="wave show" data-n="0"><svg viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M14 30h4M26 18v24M38 8v44M50 22v16M62 12v36M74 26v8M86 4v52M98 16v28M110 24v12M122 10v40M134 20v20M146 6v48M158 22v16M170 14v32M182 26v8"/></svg></div>                          <img class="" data-n="1" src="assets/img/projects/doy-tech.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="2" src="assets/img/projects/alsarya.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="3" src="assets/img/projects/utrack-tv.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="4" src="assets/img/projects/bahrain-tv.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="5" src="assets/img/projects/football-graphics.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="6" src="assets/img/projects/endurance.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="7" src="assets/img/projects/vg55.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="8" src="assets/img/projects/openresearch.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="9" src="assets/img/projects/arabic-quotes.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="10" src="assets/img/projects/getprayers.jpg" width="800" height="600" decoding="async" alt="">                          <img class="" data-n="11" src="assets/img/projects/bonjourr.jpg" width="800" height="600" decoding="async" alt="">                      </div>
+          <div class="cap"><span>The segment on air now</span><b id="capt">Radio Bahrain on YouTube</b></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="practice" aria-labelledby="practice-h">
+    <div class="wrap pr-grid">
+      <div class="sec-h"><h2 id="practice-h">Four desks I actually sit at</h2><p>Not a wall of badges: the work that shows up in the rundown.</p></div>
+      <div>
+                  <div class="desk"><h3>Broadcast</h3><p>Control-room craft that survives the live clock.</p><ul><li>Lower thirds, names and scores</li><li>Remote control-room playout</li><li>vMix, OBS and IP streaming</li><li>Live direction and virtual sets</li></ul></div>
+                  <div class="desk"><h3>Product</h3><p>Web platforms delivered ready to run.</p><ul><li>Custom apps and content systems</li><li>PHP, Laravel and TypeScript</li><li>Arabic-first interfaces</li><li>API-first architecture</li></ul></div>
+                  <div class="desk"><h3>Automation</h3><p>Swap repetitive work for a pipeline that runs itself.</p><ul><li>Real-time data pipelines</li><li>Restreaming to many platforms</li><li>Systems integration</li><li>AI tooling</li></ul></div>
+                  <div class="desk"><h3>Reliability</h3><p>Infrastructure that stays up when the control room goes dark.</p><ul><li>Redundancy and failover paths</li><li>Monitoring under load</li><li>Backup and restore</li><li>Handover documentation</li></ul></div>
+              </div>
+    </div>
+  </section>
+
+  <section class="field contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <h2 id="contact-h">Let&#039;s put your idea on air</h2>
+      <div>
+        <p>A broadcast system, a web platform, or automation that gives your team time back. Tell me what you need at the studio desk, or message me directly.</p>
+      </div>
+      <ul class="links">
+                  <li><a href="mailto:hellos@doy.tech"><b>Say hello</b><small>hellos@doy.tech</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+                  <li><a href="https://doy.tech/contact/" rel="noopener" target="_blank"><b>Studio desk at doy.tech</b><small>doy.tech/contact</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+                  <li><a href="https://www.linkedin.com/in/aldoyh" rel="noopener" target="_blank"><b>LinkedIn</b><small>linkedin.com/in/aldoyh</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+                  <li><a href="https://x.com/aldoyh" rel="noopener" target="_blank"><b>X</b><small>@aldoyh</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+              </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><span class="call" lang="ar">حسن الدوي</span><div>On air since 2001</div></div>
+      <ul>
+        <li><a href="https://doy.tech" rel="noopener" target="_blank">doy.tech</a></li>
+        <li><a href="https://github.com/aldoyh" rel="noopener" target="_blank">GitHub</a></li>
+        <li><a href="https://instagram.com/aldoyh" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href="index.html" lang="ar" data-lang="ar">العربية</a></li>
+      </ul>
+    </div>
+    <div class="sig">
+      <span>© 2026 Hasan AlDoy. All rights reserved.</span>
+      <span lang="en" dir="ltr"><strong>Made with Love ❤️ in Bahrain 🇧🇭</strong> · <a href="https://doy.tech" rel="noopener" target="_blank">Architect By Doy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const rtl = root.dir === 'rtl';
+
+  // Preloader: each bar takes its colour as the page loads, for at least two seconds.
+  const preloaded = new Promise((resolve) => {
+    const box = document.getElementById('bars');
+    const cells = [...box.querySelectorAll('i')];
+    const pct = document.getElementById('pct');
+    const STEPS = 8, MIN = 2000, CAP = 8000, t0 = performance.now();
+    const imgs = [...document.images].filter(im => im.loading !== 'lazy' && !box.contains(im));
+    let total = imgs.length + 2, done = 0, loaded = false;
+    const tick1 = () => { done = Math.min(total, done + 1); };
+    imgs.forEach(im => im.complete ? tick1() : (im.addEventListener('load', tick1, { once: true }), im.addEventListener('error', tick1, { once: true })));
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick1);
+    if (document.readyState === 'complete') tick1(); else addEventListener('load', tick1, { once: true });
+    let lit = -1;
+    const frame = (now) => {
+      const el = now - t0;
+      if (el > CAP) done = total;
+      const shown = Math.min(done / total, Math.min(1, el / MIN));
+      const n = Math.floor(shown * STEPS);
+      if (n !== lit) { lit = n; cells.forEach(c => c.classList.toggle('on', +c.dataset.s < n)); }
+      const p = Math.round(shown * 100);
+      pct.textContent = p + '%'; box.setAttribute('aria-valuenow', p);
+      if (shown < 1) return requestAnimationFrame(frame);
+      setTimeout(() => {
+        box.classList.add('out');
+        root.classList.remove('loading');
+        setTimeout(() => { box.remove(); resolve(); }, 500);
+      }, 350);
+    };
+    requestAnimationFrame(frame);
+  });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+
+  // Theme toggle (dark default), saved in localStorage.
+  const themeBtn = document.getElementById('theme');
+  const syncTheme = () => themeBtn.setAttribute('aria-pressed', root.dataset.theme !== 'light' ? 'true' : 'false');
+  syncTheme();
+  themeBtn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('aldoy-theme', root.dataset.theme); } catch (e) {}
+    syncTheme();
+  });
+  for (const a of document.querySelectorAll('a[data-lang]')) {
+    a.addEventListener('click', () => { try { localStorage.setItem('aldoy-lang', a.dataset.lang); sessionStorage.setItem('aldoy-intro', '1'); } catch (e) {} });
+  }
+
+  // Contact heading stays on one line: shrink it to the row if a narrow screen would cut it.
+  const fitLine = (el) => {
+    el.style.fontSize = '';
+    const room = el.clientWidth, need = el.scrollWidth;
+    if (need > room) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / need * .98) + 'px';
+  };
+  const ch = document.getElementById('contact-h');
+  fitLine(ch);
+  document.fonts && document.fonts.ready.then(() => fitLine(ch));
+  addEventListener('resize', () => fitLine(ch));
+  const hdr = document.getElementById('hdr');
+  // Hysteresis: the header changes state once, not back and forth around one line.
+  const onScroll = () => {
+    const y = scrollY, on = hdr.classList.contains('scrolled');
+    if (!on && y > 60) hdr.classList.add('scrolled'); else if (on && y < 20) hdr.classList.remove('scrolled');
+  };
+  // Measure the viewport height once, and again only when the width really changes.
+  let lastW = innerWidth;
+  const setVh = () => root.style.setProperty('--vh', (innerHeight / 100) + 'px');
+  setVh();
+  addEventListener('resize', () => {
+    if (Math.abs(innerWidth - lastW) < 2) return;
+    lastW = innerWidth; setVh();
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  });
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Ember sparks (shared by the intro burst and the hero glow).
+  const makeSparks = (canvas, opts) => {
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, parts = [], run = true;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const size = () => { w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size();
+    let cw = canvas.clientWidth;
+    addEventListener('resize', () => { if (Math.abs(canvas.clientWidth - cw) >= 2) { cw = canvas.clientWidth; size(); } });
+    const spawn = (x, y, burst) => parts.push({ x, y, vx: (Math.random() - .5) * (burst ? 6 : .5), vy: -(Math.random() * (burst ? 4 : 1.1) + .3), r: Math.random() * 2.4 + .6, life: 1, fade: Math.random() * .012 + (burst ? .02 : .004) });
+    let amber = css('--amber') || '#f5a03a';
+    themeBtn.addEventListener('click', () => { amber = css('--amber') || '#f5a03a'; });
+    const frame = () => {
+      if (!run) return;
+      ctx.clearRect(0, 0, w, h);
+      if (opts.ambient && parts.length < opts.ambient) spawn(Math.random() * w, h + 10, false);
+      parts = parts.filter(p => p.life > 0);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.vy -= .004; p.life -= p.fade;
+        ctx.globalAlpha = Math.max(0, p.life) * .9;
+        ctx.fillStyle = p.r > 2 ? '#ffd9a1' : amber;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    return { spawn, stop: () => { run = false; }, start: () => { if (!run) { run = true; requestAnimationFrame(frame); } } };
+  };
+
+  const embers = still ? null : makeSparks(document.getElementById('embers'), { ambient: 70 });
+  if (embers) new IntersectionObserver(([e]) => e.isIntersecting ? embers.start() : embers.stop()).observe(document.querySelector('.hero'));
+
+  // Rundown: one row on air at a time, mirrored in the monitor.
+  const rows = [...document.querySelectorAll('#rows .row')];
+  const shots = [...document.querySelectorAll('#screen > [data-n]')];
+  const capt = document.getElementById('capt');
+  const setLive = (row) => {
+    if (!row || row.hidden) return;
+    rows.forEach(r => r.classList.toggle('live', r === row));
+    shots.forEach(s => s.classList.toggle('show', s.dataset.n === row.dataset.n));
+    capt.textContent = row.querySelector('h3').textContent;
+  };
+  rows.forEach(r => { r.addEventListener('mouseenter', () => setLive(r)); r.addEventListener('focusin', () => setLive(r)); });
+  const fbtns = document.querySelectorAll('.filters button');
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    fbtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    rows.forEach(r => r.hidden = !(f === 'all' || r.dataset.cat === f));
+    setLive(rows.find(r => !r.hidden));
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  }));
+
+  // Intro: ends by itself, on Skip, or if GSAP never arrives.
+  const intro = document.getElementById('intro');
+  let introDone = false;
+  const endIntro = () => {
+    if (introDone) return; introDone = true;
+    root.classList.remove('intro');
+    try { sessionStorage.setItem('aldoy-intro', '1'); } catch (e) {}
+  };
+  document.getElementById('skipIntro').addEventListener('click', endIntro);
+
+  // Without GSAP the page shows everything at rest: no hidden items, no dimmed words.
+  const noMotion = () => { root.classList.remove('motion', 'motion-wait'); endIntro(); };
+  let fallback = 0;
+  const start = () => {
+    if (!window.gsap || !window.ScrollTrigger || still) { clearTimeout(fallback); noMotion(); return; }
+    clearTimeout(fallback);
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.config({ force3D: true });
+    // Height-only resizes (a toolbar or frame showing and hiding) no longer re-measure every pin; width changes do, above.
+    ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
+    document.body.classList.replace('no-gsap', 'has-gsap');
+
+    const hero = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+    hero.from('.orb', { scale: .6, opacity: 0, duration: 1.2 })
+        .from('#hero-name .w', { yPercent: 60, opacity: 0, duration: 1.2, stagger: .15 }, '<.1')
+        .from('.id > *', { y: 24, opacity: 0, duration: .9, stagger: .1 }, '<.4');
+
+    if (root.classList.contains('intro') && !introDone) {
+      // The fader travels the rail, throwing sparks, then the line opens into the page.
+      const sparks = makeSparks(document.getElementById('sparks'), {});
+      const knob = intro.querySelector('.knob'), rail = intro.querySelector('.rail');
+      const tl = gsap.timeline({ onComplete: () => { sparks.stop(); endIntro(); hero.play(); } });
+      tl.from(rail, { scaleX: 0, duration: .7, ease: 'expo.out' })
+        .to(knob, { x: () => (rtl ? -1 : 1) * (rail.clientWidth - knob.clientWidth), duration: 1.1, ease: 'power2.inOut',
+          onUpdate: () => { const b = knob.getBoundingClientRect(); for (let k = 0; k < 4; k++) sparks.spawn(b.left + b.width / 2, b.top + b.height / 2, true); } })
+        .to(rail, { scaleY: 400, opacity: 0, duration: .55, ease: 'expo.in' })
+        .to(intro, { opacity: 0, duration: .35 }, '<.3');
+      document.getElementById('skipIntro').addEventListener('click', () => { tl.progress(1); });
+    } else {
+      endIntro(); hero.play();
+    }
+
+    // Slow orbit of the ring text around the avatar.
+    gsap.to('#ringg', { rotation: rtl ? -360 : 360, svgOrigin: '0 0', duration: 40, repeat: -1, ease: 'none' });
+
+    // Hero leaves: the name grows and drifts apart, the orb sinks.
+    gsap.to('#hero-name .w:first-child', { xPercent: rtl ? 18 : -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 } });
+    gsap.to('#hero-name .w:last-child', { xPercent: rtl ? -18 : 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 } });
+    gsap.to('.orb', { yPercent: 40, scale: .85, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 } });
+
+    // Channels slide in from the reading side, one after another.
+    gsap.from('.ch li', { x: rtl ? 60 : -60, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07,
+      scrollTrigger: { trigger: '.ch', start: 'top 85%', once: true } });
+
+    // Statement: pinned on amber, words come up to full strength.
+    const words = gsap.utils.toArray('#statement .w');
+    gsap.to(words, { opacity: 1, ease: 'none', stagger: .5,
+      scrollTrigger: { trigger: '#statement', start: 'top top', end: '+=' + (words.length * 80), scrub: .6, pin: true, anticipatePin: 1 } });
+
+    // Running order: vertical scroll drives the years sideways (mirrored for Arabic).
+    gsap.matchMedia().add('(min-width: 760px)', () => {
+      const track = document.getElementById('tltrack');
+      const dist = () => Math.max(0, track.scrollWidth - root.clientWidth);
+      gsap.to(track, { x: () => (rtl ? 1 : -1) * dist(), ease: 'none',
+        scrollTrigger: { trigger: '#tlpin', start: 'center center', end: () => '+=' + dist(), scrub: .8, pin: '#story', invalidateOnRefresh: true, anticipatePin: 1 } });
+    });
+
+    // Rundown: the row crossing the middle of the screen goes on air.
+    rows.forEach(r => ScrollTrigger.create({ trigger: r, start: 'top 55%', end: 'bottom 55%', onEnter: () => setLive(r), onEnterBack: () => setLive(r) }));
+
+    // Contact heading rises as the amber field arrives.
+    gsap.from('#contact-h', { y: 40, opacity: 0, ease: 'expo.out', duration: 1.1, scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true } });
+
+    root.classList.remove('motion-wait');
+    document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+  };
+  // The site shows once the bars are in full colour; the fader intro (first visit) follows them.
+  preloaded.then(() => {
+    setTimeout(endIntro, 4000);
+    if (window.gsap) start();
+    else { fallback = setTimeout(() => { if (!window.gsap) noMotion(); }, 1500); addEventListener('load', start); }
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</body>
+</html>
